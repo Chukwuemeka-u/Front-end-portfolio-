@@ -1,46 +1,40 @@
 // MOBILE NAVIGATION
 
-const menuToggle = document.getElementById(“menu-toggle”);
-const navLinks = document.getElementById(“nav-links”);
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
 
-// Open and close the menu
+// Open and close menu
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
 
-menuToggle.addEventListener(“click”, () => {
-navLinks.classList.toggle(“active”);
+    const isOpen = navLinks.classList.contains("active");
 
-const isOpen = navLinks.classList.contains("active");
-menuToggle.setAttribute("aria-expanded", isOpen);
-menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Close navigation menu" : "Open navigation menu"
-);
-
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
 });
 
-// Close menu after clicking a navigation link
-
-const navigationLinks = document.querySelectorAll(”.nav-links a”);
+// Close menu after clicking a link
+const navigationLinks = document.querySelectorAll(".nav-links a");
 
 navigationLinks.forEach(link => {
-
-link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+    });
 });
 
-});
+// Close menu when clicking outside
+document.addEventListener("click", (event) => {
+    const clickedInsideMenu = navLinks.contains(event.target);
+    const clickedMenuButton = menuToggle.contains(event.target);
 
-// Close menu when clicking outside it
-
-document.addEventListener(“click”, (event) => {
-
-const clickedInsideMenu = navLinks.contains(event.target);
-const clickedMenuButton = menuToggle.contains(event.target);
-if (!clickedInsideMenu && !clickedMenuButton) {
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
-}
-
+    if (!clickedInsideMenu && !clickedMenuButton) {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+    }
 });
