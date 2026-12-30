@@ -1,73 +1,85 @@
+// ==============================
 // MOBILE NAVIGATION
+// ==============================
 
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-// Open and close menu
 menuToggle.addEventListener("click", () => {
+
     navLinks.classList.toggle("active");
 
     const isOpen = navLinks.classList.contains("active");
 
     menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+
 });
 
-// Close menu after clicking a link
-const navigationLinks = document.querySelectorAll(".nav-links a");
 
-navigationLinks.forEach(link => {
+// ==============================
+// CLOSE MENU AFTER CLICKING LINK
+// ==============================
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
     link.addEventListener("click", () => {
+
         navLinks.classList.remove("active");
+
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
     });
+
 });
 
-// Close menu when clicking outside
-document.addEventListener("click", (event) => {
-    const clickedInsideMenu = navLinks.contains(event.target);
-    const clickedMenuButton = menuToggle.contains(event.target);
 
-    if (!clickedInsideMenu && !clickedMenuButton) {
-        navLinks.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-    }
+// ==============================
+// AUTOMATIC COPYRIGHT YEAR
+// ==============================
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// ==============================
+// PROJECT IMAGE PLACEHOLDERS
+// ==============================
+
+document.querySelectorAll(".project-image img").forEach(image => {
+
+    image.addEventListener("error", () => {
+        image.style.display = "none";
+    });
+
 });
 
-// SCROLL REVEAL ANIMATIONS
 
-document.addEventListener("DOMContentLoaded", () => {
+// ==============================
+// SMOOTH SCROLLING
+// ==============================
 
-    const revealElements = document.querySelectorAll(
-        "section, .project-card"
-    );
+document.querySelectorAll('a[href^="#"]').forEach(link => {
 
-    revealElements.forEach(element => {
-        element.classList.add("reveal");
-    });
+    link.addEventListener("click", function(event) {
 
-    const observer = new IntersectionObserver((entries) => {
+        const target = document.querySelector(this.getAttribute("href"));
 
-        entries.forEach(entry => {
+        if (target) {
 
-            if (entry.isIntersecting) {
-                entry.target.classList.add("active");
-                observer.unobserve(entry.target);
-            }
+            event.preventDefault();
 
-        });
+            target.scrollIntoView({
+                behavior: "smooth"
+            });
 
-    }, {
-        threshold: 0.12
-    });
+        }
 
-    revealElements.forEach(element => {
-        observer.observe(element);
     });
 
 });
