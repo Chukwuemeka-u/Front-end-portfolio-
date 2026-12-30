@@ -358,7 +358,7 @@ button {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 20px;
 }
 
@@ -398,6 +398,20 @@ button {
     color: var(--muted);
     font-size: 12px;
     margin-top: 6px;
+}
+
+
+/* NEXT.JS SKILL STYLING */
+
+.skill-card:nth-child(5) .skill-icon {
+    background: linear-gradient(135deg, #ffffff, #d8b4fe);
+    color: #100b18;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.skill-card:nth-child(5):hover .skill-icon {
+    background: linear-gradient(135deg, #d8b4fe, #a855f7);
+    color: white;
 }
 
 
@@ -765,10 +779,7 @@ button {
 
 }
 
-
-/* =========================
-   SCROLL REVEAL ANIMATIONS
-========================= */
+/* SCROLL REVEAL ANIMATIONS */
 
 .reveal {
     opacity: 0;
